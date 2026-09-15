@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Health AI — clearer health insights{% endblock %}
+{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> AI-assisted health insights</div>
+    <h1>Understand your health <em>with more clarity.</em></h1>
+    <p>Simple screening tools that help you spot meaningful signals earlier — in minutes, with your results in one private dashboard.</p>
+    <div class="hero-actions">
+      {% if user %}<a class="button primary" href="/dashboard">Open my dashboard →</a>{% else %}<a class="button primary" href="/signup">Create a free account →</a><a class="button text-button" href="/login">I already have an account</a>{% endif %}
+    </div>
+    <div class="safety-line"><span>✓</span> Built for education and early awareness <i>·</i> Not a medical diagnosis</div>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-top"><span class="mini-label">YOUR HEALTH TOOLKIT</span><span class="live-pill">● Ready</span></div>
+    <div class="signal"><span>01</span><div><b>Diabetes risk</b><small>21 clinical indicators</small></div><strong>→</strong></div>
+    <div class="signal"><span>02</span><div><b>Parkinson’s voice</b><small>Voice pattern analysis</small></div><strong>→</strong></div>
+    <div class="signal"><span>03</span><div><b>Pneumonia X-ray</b><small>Image-based screening</small></div><strong>→</strong></div>
+    <div class="hero-card-foot"><span class="shield">⌾</span><span><b>Private by design</b><small>Your history stays tied to your account.</small></span></div>
+  </div>
+</section>
+
+<section class="section-intro"><div class="eyebrow">Explore the toolkit</div><h2>Choose a screening tool</h2><p>Start with the area you want to understand better. Each result is designed to support a conversation with a qualified clinician.</p></section>
+<section class="service-grid">
+  <a class="service-card" href="/screening/diabetes"><span class="service-number">01</span><span class="service-icon">🩺</span><h3>Diabetes risk</h3><p>Explore how everyday health indicators relate to diabetes risk.</p><span class="card-link">Start screening →</span></a>
+  <a class="service-card" href="/screening/parkinsons"><span class="service-number">02</span><span class="service-icon">🎙️</span><h3>Parkinson’s voice</h3><p>Analyze a clear voice sample for patterns worth discussing.</p><span class="card-link">Start screening →</span></a>
+  <a class="service-card" href="/screening/pneumonia"><span class="service-number">03</span><span class="service-icon">🫁</span><h3>Pneumonia X-ray</h3><p>Upload a chest X-ray for an AI-assisted screening signal.</p><span class="card-link">Start screening →</span></a>
+</section>
+<section class="trust-strip"><span><b>3</b> screening tools</span><span><b>21</b> diabetes indicators</span><span><b>1</b> private dashboard</span></section>
+{% endblock %}

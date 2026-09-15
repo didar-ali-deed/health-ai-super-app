@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "login" %}Log in{% else %}Create account{% endif %} — Health AI{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-story">
+    <div class="eyebrow"><span class="dot"></span> Secure member access</div>
+    <h1>Make your next health decision <em>more informed.</em></h1>
+    <p>Access AI-assisted screening tools and keep your health insights in one private place.</p>
+    <div class="story-points"><span>✓</span> Results saved to your dashboard</div>
+    <div class="story-points"><span>✓</span> Argon2 password protection</div>
+    <div class="story-points"><span>✓</span> Optional two-factor authentication</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-tabs"><a class="{% if mode == 'login' %}active{% endif %}" href="/login">Log in</a><a class="{% if mode == 'signup' %}active{% endif %}" href="/signup">Create account</a></div>
+    {% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+    {% if mode == "login" %}
+      <form method="post" action="/login" class="stack-form">
+        <label>Username<input name="username" value="{{ form.username or '' }}" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <label>Authenticator code <span>(if enabled)</span><input name="tfa_code" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
+        <button class="button primary full" type="submit">Log in</button>
+      </form>
+      <p class="form-foot"><a href="/forgot-password">Forgot your password?</a></p>
+      <p class="form-foot">New here? <a href="/signup">Create your free account</a></p>
+    {% else %}
+      <form method="post" action="/signup" class="stack-form">
+        <label>Username<input name="username" value="{{ form.username or '' }}" autocomplete="username" required></label>
+        <label>Email<input name="email" type="email" value="{{ form.email or '' }}" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" required><small>8+ characters, uppercase letter, number, and symbol.</small></label>
+        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" required></label>
+        <button class="button primary full" type="submit">Create account</button>
+      </form>
+      <p class="form-foot">Already registered? <a href="/login">Log in instead</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

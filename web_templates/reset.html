@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Password reset — Health AI{% endblock %}
+{% block content %}
+<section class="auth-layout reset-layout">
+  <div class="auth-story">
+    <div class="eyebrow"><span class="dot"></span> Account recovery</div>
+    <h1>Back to your health insights, <em>securely.</em></h1>
+    <p>Use the email linked to your account. Reset links expire after one hour.</p>
+  </div>
+  <div class="auth-panel">
+    {% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+    {% if mode == "request" %}
+      <h2>Forgot password?</h2>
+      <p class="panel-copy">We’ll email you a secure link to choose a new password.</p>
+      <form method="post" action="/forgot-password" class="stack-form">
+        <label>Email<input name="email" type="email" value="{{ form.email or '' }}" autocomplete="email" required></label>
+        <button class="button primary full" type="submit">Email reset link</button>
+      </form>
+    {% elif mode == "sent" %}
+      <div class="reset-message"><span>✉</span><h2>Check your inbox</h2><p>If an account uses that email, a reset link is on its way.</p></div>
+    {% elif mode == "reset" %}
+      <h2>Choose a new password</h2>
+      <form method="post" action="/reset-password" class="stack-form">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label>New password<input name="password" type="password" autocomplete="new-password" required><small>8+ characters, uppercase letter, number, and symbol.</small></label>
+        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" required></label>
+        <button class="button primary full" type="submit">Update password</button>
+      </form>
+    {% elif mode == "complete" %}
+      <div class="reset-message"><span>✓</span><h2>Password updated</h2><p>Your password has been changed. You can now log in.</p><a class="button primary full" href="/login">Return to login</a></div>
+    {% else %}
+      <div class="reset-message"><span>!</span><h2>Link unavailable</h2><p>This reset link is invalid or has expired. Request a new one to continue.</p><a class="button primary full" href="/forgot-password">Request a new link</a></div>
+    {% endif %}
+    {% if mode in ["request", "sent"] %}<p class="form-foot"><a href="/login">Back to login</a></p>{% endif %}
+  </div>
+</section>
+{% endblock %}

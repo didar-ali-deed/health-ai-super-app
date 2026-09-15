@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Health AI{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow"><span class="dot"></span> Your private health space</div><h1>Welcome back, {{ user.username }}.</h1><p>Review your screening history or start a new assessment.</p></div><a class="button primary" href="/screening/diabetes">Start screening →</a></section>
+<section class="stats-grid"><div class="stat-card"><small>Total screenings</small><b>{{ stats.predictions }}</b><span>Across all tools</span></div><div class="stat-card"><small>Saved health records</small><b>{{ stats.records }}</b><span>Private to your account</span></div><div class="stat-card wide"><small>Latest result</small><b>{{ stats.last_result }}</b><span>Use results as a conversation starter with a clinician.</span></div></section>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-heading"><div><div class="eyebrow">Recent activity</div><h2>Your screening history</h2></div><a href="/screening/diabetes">New screening →</a></div>{% if predictions %}<div class="table-wrap"><table><thead><tr><th>Type</th><th>Result</th><th>Confidence</th><th>Date</th></tr></thead><tbody>{% for row in predictions %}<tr><td>{{ row.prediction_type }}</td><td>{{ row.outcome }}</td><td>{{ "%.1f"|format(row.probability) }}%</td><td>{{ row.timestamp }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span>✨</span><h3>Your dashboard is ready</h3><p>Complete your first screening to see results and confidence trends here.</p></div>{% endif %}</section>
+  <section class="panel quick-panel"><div class="eyebrow">Quick start</div><h2>What would you like to explore?</h2><a href="/screening/diabetes"><span>🩺</span><b>Diabetes risk<small>Answer clinical questions</small></b><strong>→</strong></a><a href="/screening/parkinsons"><span>🎙️</span><b>Parkinson’s voice<small>Upload a WAV sample</small></b><strong>→</strong></a><a href="/screening/pneumonia"><span>🫁</span><b>Pneumonia X-ray<small>Upload a chest image</small></b><strong>→</strong></a></section>
+</div>
+<div class="notice"><b>Important:</b> These tools provide educational screening signals, not a diagnosis. Always discuss concerns with a qualified healthcare professional.</div>
+{% endblock %}

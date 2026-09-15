@@ -1,0 +1,23 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore environment
+myenv/
+venv/
+.venv/
+.env
+
+# Ignore data/models unless you need them deployed
+data/
+*.db
+*.log
+
+# VS Code and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Ignore backups
+*backup*
+
