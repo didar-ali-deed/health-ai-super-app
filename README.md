@@ -6,52 +6,60 @@ app_file: app.py
 pinned: false
 ---
 
-# 🧠 Health AI Super App
+# Health AI Super App
 
-An end-to-end **AI-powered health diagnostics system** built with Python and Streamlit. It enables real-time prediction of **Diabetes**, **Parkinson’s Disease**, and **Pneumonia** using a combination of **XGBoost**, **Convolutional Neural Networks (CNN)**, and **Deep Neural Networks (DNN)**. Developed and deployed by a Machine Learning Engineer as a full-stack ML project.
+A multi-condition machine-learning demonstration built with **Python and Streamlit**. The application brings together separate model workflows for diabetes risk classification, Parkinson's-related screening, and pneumonia image classification, with an interface for running sample predictions.
 
----
+> **Important:** This is an educational and research demonstration, not a clinically validated medical device. Its outputs are not diagnoses and must not be used to make treatment, medication, or emergency-care decisions. Consult a qualified healthcare professional for medical advice.
 
-## 🚀 Live Demo
+## Application
 
-## 🔗 [Try the App on Streamlit](https://health-ai-super-app-deed.streamlit.app/)
+[Open the Streamlit demo](https://health-ai-super-app-deed.streamlit.app/)
 
-## 🎯 Project Features
+The repository also includes a FastAPI-based web interface. See the local run instructions below.
 
-- 🔐 **Secure Login System** – User authentication with prediction history tracking.
-- 🩺 **Diabetes Detection** – Tabular data classified using XGBoost.
-- 🧠 **Parkinson’s Detection** – Voice data processed via Librosa & DNN.
-- 🫁 **Pneumonia Detection** – X-ray images analyzed with a CNN in TensorFlow.
-- 🎨 **Modern UI** – Responsive layout, custom CSS, and page routing via Streamlit.
+## What the project demonstrates
 
----
+- **Diabetes model:** tabular feature input with an XGBoost classifier.
+- **Parkinson's model:** audio-derived features using Librosa and a neural-network classifier.
+- **Pneumonia model:** chest X-ray image classification using a TensorFlow/Keras CNN.
+- **Application layer:** Streamlit pages, custom styling, account-related flows, and SQLite-backed application data.
+- **Alternative web interface:** FastAPI routes and server-rendered pages that reuse the model and database components.
 
-## 🛠️ Tech Stack
+The three model workflows use different input types and should be evaluated independently. A result from one model is not comparable to a result from another.
 
-- **Languages**: Python
-- **ML Libraries**:
-  - [XGBoost](https://xgboost.readthedocs.io/en/latest/)
-  - [TensorFlow](https://www.tensorflow.org/)
-  - [Keras](https://keras.io/)
-  - [Librosa](https://librosa.org/)
-  - [OpenCV](https://opencv.org/)
-- **Web Framework**: [Streamlit](https://streamlit.io/)
-- **Database**: SQLite (`sqlite3`), `joblib` for model serialization
-- **Environment Management**: Virtualenv
+## Reported model metrics
 
----
+The existing project reports the following accuracy figures:
 
-## 📁 Project Structure
+| Task | Model | Accuracy reported in the project |
+|---|---|---:|
+| Diabetes classification | XGBoost | ~88% |
+| Parkinson's-related classification | DNN (Keras) | ~91% |
+| Pneumonia image classification | CNN (TensorFlow) | ~92% |
 
-```
+These are repository-reported figures, not an independent clinical validation. Accuracy alone does not describe sensitivity, specificity, calibration, subgroup performance, dataset leakage, or performance on external clinical data. Review the training/evaluation code and dataset provenance before drawing conclusions.
+
+## Technology stack
+
+- **Language:** Python
+- **ML:** XGBoost, TensorFlow, Keras, Librosa, OpenCV
+- **Application:** Streamlit and FastAPI
+- **Persistence:** SQLite and Joblib
+- **Serving:** Uvicorn for the FastAPI application
+
+## Repository structure
+
+```text
 health-ai-super-app/
-├── app.py                   # Main entry point
-├── layout.py                # UI layout + theming
-├── style.css                # Custom styles
-├── database.py              # Auth + SQLite logging
-├── requirements.txt         # Dependency list
-│
-├── pages/                   # Streamlit multi-page navigation
+├── app.py
+├── layout.py
+├── style.css
+├── database.py
+├── requirements.txt
+├── web_requirements.txt
+├── web_app.py
+├── pages/
 │   ├── login.py
 │   ├── about.py
 │   ├── contact.py
@@ -59,112 +67,90 @@ health-ai-super-app/
 │   ├── pneumonia.py
 │   ├── parkinsons.py
 │   └── privacy.py
-│
 ├── diabetes_analysis/
-│   ├── diabetes_app.py
-│   └── diabetes_model.py
-│
 ├── speech_analysis/
-│   ├── speech_app.py
-│   └── speech_model.py
-│
 ├── xray_analysis/
-│   ├── xray_app.py
-│   └── xray_model.py
-│
-├── static/                  # Static assets (JSON logs, logo)
-└── data/                    # Datasets (excluded via .gitignore)
+├── static/
+└── data/
 ```
 
----
+Model and data subdirectories contain the task-specific implementation and assets. Dataset files may be excluded from Git; check the repository contents and data instructions before running a model locally.
 
-## 🧪 Model Performance
+## Run with Streamlit
 
-| Condition   | Model            | Accuracy |
-| ----------- | ---------------- | -------- |
-| Diabetes    | XGBoost          | ~88%     |
-| Parkinson’s | DNN (Keras)      | ~91%     |
-| Pneumonia   | CNN (TensorFlow) | ~92%     |
-
----
-
-## 🖥️ How to Run Locally
-
-### ✅ 1. Clone the Repo
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/didar-ali-deed/health-ai-super-app.git
 cd health-ai-super-app
 ```
 
-### ✅ 2. Create Virtual Environment & Install Requirements
+### 2. Create a virtual environment and install dependencies
 
-```bash
-python -m venv VENV
-VENV\Scripts\activate       # Windows
-# source VENV/bin/activate    # macOS/Linux
+Windows PowerShell:
 
-pip install -r requirements.txt
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### ✅ 3. Launch the App
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### 3. Start the app
 
 ```bash
 streamlit run app.py
 ```
 
-### 🌐 Modern Web UI (FastAPI)
+## Run the FastAPI interface
 
-The project also includes a server-rendered FastAPI web experience with a custom responsive interface, account login, dashboard, and screening routes. It reuses the existing models and database:
+Install the additional web dependencies and start Uvicorn:
 
 ```bash
-pip install -r requirements.txt
-pip install -r web_requirements.txt
+python -m pip install -r web_requirements.txt
 python -m uvicorn web_app:app --reload
 ```
 
-Open http://127.0.0.1:8000. The Streamlit app remains available with `streamlit run app.py`.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-### Password reset email configuration
+### Optional password-reset email configuration
 
-The web UI includes one-hour password-reset links. To enable real email delivery, set these variables before starting Uvicorn:
+To enable SMTP delivery for password-reset messages, configure the following environment variables before starting the FastAPI application:
 
-```powershell
-$env:SMTP_HOST="smtp.gmail.com"
-$env:SMTP_PORT="587"
-$env:SMTP_USER="your-address@gmail.com"
-$env:SMTP_PASSWORD="your-app-password"
-$env:SMTP_FROM="your-address@gmail.com"
-$env:APP_BASE_URL="http://127.0.0.1:8000"
+```text
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-address@example.com
+SMTP_PASSWORD=your-app-password
+SMTP_FROM=your-address@example.com
+APP_BASE_URL=http://127.0.0.1:8000
 ```
 
-For Gmail, use an app password rather than your normal account password. Without SMTP settings, the rest of the local app still works, but password-reset emails remain disabled.
+Use an email-provider app password where required. Do not commit credentials or place real secrets in source control. Without SMTP configuration, the local application can run but password-reset email delivery is unavailable.
 
----
+## Deployment
 
-## 📌 Deployment
+The Streamlit application is configured for Streamlit Community Cloud. The FastAPI interface can be deployed separately to a compatible ASGI host after configuring its environment variables, persistent storage requirements, and model assets.
 
-This project is deployed on Streamlit Cloud for public demo access.
+## Data, validation, and responsible use
 
-You can deploy it yourself via:
+Before relying on any model output, verify:
 
-- [Streamlit Community Cloud](https://streamlit.io/cloud)
-- Docker
-- Heroku (using gunicorn + streamlit)
+- The source dataset, license, collection method, and patient/population coverage.
+- The exact train/validation/test split and whether subjects or institutions overlap across splits.
+- Class balance and clinically relevant metrics, including sensitivity and specificity.
+- Calibration and external validation on representative data.
+- Privacy, consent, security, and retention controls for any real health information.
 
----
+Do not upload identifiable patient records to an untrusted deployment. The project is not presented as a regulated or clinically certified system.
 
-## 🧑‍💻 Author
+## License
 
-**Didar Ali**  
-Machine Learning Engineer | Python Developer
-
-- 🌐 GitHub: [https://github.com/didar-ali-deed](https://github.com/didar-ali-deed)
-- 💼 LinkedIn: [https://linkedin.com/in/didar-ali-deed](https://linkedin.com/in/didar-ali-deed)
-- 📫 [didarali1129@gmail.com]
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
+The repository identifies the project as MIT-licensed. See the `LICENSE` file for the applicable terms.
