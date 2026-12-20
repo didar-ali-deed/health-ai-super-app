@@ -27,16 +27,6 @@ def load_pneumonia_model():
     return tf.keras.models.load_model(MODEL_DIR / "pneumonia_model.keras")
 
 
-@lru_cache(maxsize=1)
-def load_parkinsons_assets():
-    import tensorflow as tf
-
-    return (
-        tf.keras.models.load_model(MODEL_DIR / "parkinsons_model.keras"),
-        joblib.load(MODEL_DIR / "parkinsons_scaler.pkl"),
-    )
-
-
 def predict_diabetes(values: dict) -> tuple[str, float, int]:
     model, scaler = load_diabetes_assets()
     feature_order = [
@@ -67,43 +57,8 @@ def predict_pneumonia(image_bytes: bytes) -> tuple[str, float]:
 
 
 def predict_parkinsons(audio_bytes: bytes) -> tuple[str, float]:
-    import librosa
-
-    model, scaler = load_parkinsons_assets()
-    y, sr = librosa.load(BytesIO(audio_bytes), sr=None)
-    if len(y) < sr * 5:
-        raise ValueError("Audio must be at least 5 seconds long.")
-
-    rms = librosa.feature.rms(y=y).mean()
-    zcr = librosa.feature.zero_crossing_rate(y).mean()
-    flatness = librosa.feature.spectral_flatness(y=y).mean()
-    features = {
-        "MDVP:Fo(Hz)": librosa.feature.spectral_centroid(y=y, sr=sr).mean(),
-        "MDVP:Fhi(Hz)": librosa.feature.spectral_bandwidth(y=y, sr=sr).mean(),
-        "MDVP:Flo(Hz)": librosa.feature.spectral_rolloff(y=y, sr=sr).mean(),
-        "MDVP:Jitter(%)": zcr,
-        "MDVP:Jitter(Abs)": abs(zcr),
-        "MDVP:RAP": zcr / 2,
-        "MDVP:PPQ": zcr / 3,
-        "Jitter:DDP": zcr * 3,
-        "MDVP:Shimmer": rms,
-        "MDVP:Shimmer(dB)": 20 * np.log10(max(rms, 1e-12)),
-        "Shimmer:APQ3": rms / 3,
-        "Shimmer:APQ5": rms / 5,
-        "MDVP:APQ": rms / 2,
-        "Shimmer:DDA": rms * 3,
-        "NHR": flatness,
-        "HNR": rms / max(flatness, 1e-12),
-        "RPDE": 0.0,
-        "DFA": 0.0,
-        "spread1": 0.0,
-        "spread2": 0.0,
-        "D2": 0.0,
-        "PPE": 0.0,
-    }
-    frame = pd.DataFrame([features])
-    prediction = float(model.predict(scaler.transform(frame), verbose=0)[0][0])
-    probability = prediction * 100
-    outcome = "Parkinson’s Signals Detected" if prediction > 0.5 else "No Parkinson’s Signals Detected"
-    confidence = probability if prediction > 0.5 else 100 - probability
-    return outcome, confidence
+    """Block the known-invalid audio inference path until valid features exist."""
+    raise NotImplementedError(
+        "Parkinson's audio inference is disabled: the model expects biomedical "
+        "voice measurements that are not extracted from uploaded audio."
+    )
