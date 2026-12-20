@@ -6,6 +6,7 @@ Run locally with: python -m uvicorn web_app:app --reload
 import logging
 import os
 import re
+import secrets
 import smtplib
 from datetime import datetime
 from email.message import EmailMessage
@@ -39,9 +40,13 @@ BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR / "web_templates"))
 
 app = FastAPI(title="Health AI", version="1.0.0")
+_session_secret = os.getenv("SESSION_SECRET")
+if not _session_secret:
+    _session_secret = secrets.token_urlsafe(32)
+    logging.warning("SESSION_SECRET is unset; sessions will be invalidated when this process restarts.")
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("SESSION_SECRET", "health-ai-local-session-secret"),
+    secret_key=_session_secret,
     max_age=60 * 60 * 8,
 )
 app.mount("/assets", StaticFiles(directory=str(BASE_DIR / "static")), name="assets")
