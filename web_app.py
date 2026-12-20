@@ -344,7 +344,11 @@ def parkinsons_page(request: Request):
     blocked = require_login(request)
     if blocked:
         return blocked
-    return service_context(request, "Parkinson’s voice screening", "Upload a clear WAV voice sample of at least five seconds.")
+    return service_context(
+        request,
+        "Parkinson’s voice screening",
+        "Temporarily unavailable: the current audio feature extraction is not compatible with the model's training data.",
+    )
 
 
 @app.post("/screening/parkinsons", response_class=HTMLResponse)
@@ -352,13 +356,9 @@ async def parkinsons_screening(request: Request, file: UploadFile | None = File(
     blocked = require_login(request)
     if blocked:
         return blocked
-    if not file or not file.filename:
-        return service_context(request, "Parkinson’s voice screening", "Upload a clear WAV voice sample of at least five seconds.", error="Please choose an audio file first.")
-    try:
-        outcome, confidence = predict_parkinsons(await file.read())
-        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        save_prediction(request.session["user"]["id"], "Parkinson’s", confidence, outcome, now)
-        return service_context(request, "Parkinson’s voice screening", "Upload a clear WAV voice sample of at least five seconds.", result={"outcome": outcome, "confidence": confidence, "tone": "risk" if "Detected" in outcome else "safe"})
-    except Exception as exc:
-        logging.exception("Parkinson's screening failed")
-        return service_context(request, "Parkinson’s voice screening", "Upload a clear WAV voice sample of at least five seconds.", error=str(exc))
+    return service_context(
+        request,
+        "Parkinson’s voice screening",
+        "Temporarily unavailable: the current audio feature extraction is not compatible with the model's training data.",
+        error="No Parkinson's prediction was generated or saved. This feature is disabled until a validated, training-compatible audio pipeline is implemented.",
+    )
