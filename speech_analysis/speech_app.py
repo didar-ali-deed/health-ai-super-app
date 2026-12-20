@@ -1,15 +1,7 @@
 import streamlit as st
-import numpy as np
-import joblib
-import tensorflow as tf
-import librosa
-import pandas as pd
-from datetime import datetime
-import json
-import os
 import logging
 from layout import apply_custom_css, render_header, render_footer
-from database import save_prediction, get_user_predictions
+from database import get_user_predictions
 
 # Configure logging
 logging.basicConfig(
@@ -82,22 +74,7 @@ def run_speech_app():
             unsafe_allow_html=True
         )
 
-        # Model metrics
-        if os.path.exists("static/parkinsons_metrics.json"):
-            try:
-                with open("static/parkinsons_metrics.json") as f:
-                    metrics = json.load(f)
-                st.markdown(
-                    f"""
-                    <div class="card" style='text-align: center; margin-bottom: 2rem;'>
-                        <p class="badge">Model Performance</p>
-                        <p style='font-weight: 600; font-size: 1.1rem;'>Test Accuracy: {metrics['test_accuracy']:.2%}</p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-            except Exception as e:
-                st.warning("Unable to load model metrics.")
+        st.warning("Unable to load model metrics.")
                 logging.error(f"Error loading parkinsons_metrics.json: {e}")
 
         st.warning(
